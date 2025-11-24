@@ -21,6 +21,13 @@ export default function Quiz() {
     setCurQuestionIndex(prev => prev + 1);
   }
 
+  const displayMessage = () => {
+    const percentage = Math.round(score/questions.length);
+    if (percentage >= 0.8) return "Excellent work!"
+    if (percentage >= 0.5) return "Not bad!"
+    return "Next time could be better!"
+  }
+
   useEffect(() => {
     const fetchQuestions = async () => {
       if (hasFetched.current) return;
@@ -46,15 +53,22 @@ export default function Quiz() {
     fetchQuestions();
   }, []);
 
-  if (loading || questions.length < 1) return <div>Loading questions...</div>;
+  if (loading || questions.length < 1) return <p className="text-xl mt-[100px]">Loading questions...</p>;
 
   if (curQuestionIndex === questions.length - 1) {
     return (
-      <>
-        <div>{score}/{questions.length}</div>
-        <div>{Math.round((score/questions.length) * 100)}%</div>
-        <button onClick={() => router.push("/setup")}>Play again</button>
-      </>
+      <div className="px-10 sm:px-0 flex flex-col gap-10 h-screen items-center justify-center">
+        <p className="text-4xl">
+          <span className="mr-8">
+            {score}/{questions.length}
+          </span>
+          <span>
+            {Math.round((score/questions.length) * 100)}%
+            </span>
+        </p>
+        <p className="text-2xl">{displayMessage()}</p>
+        <button className="mt-16 font-bold text-xl bg-[#3B82F6] px-[145px] py-[10px] sm:px-[165px] rounded-2xl" onClick={() => router.push("/setup")}>Play again</button>
+      </div>
     )
   }
 
@@ -63,10 +77,10 @@ export default function Quiz() {
                 : " bg-red-800") : ""
   
   return (
-    <div>
-      <div>
-        <p>{questions[curQuestionIndex].question}</p>
-        <div>
+    <div className="px-10 sm:px-0">
+      <div className="flex flex-col gap-28 h-screen items-center justify-center">
+        <p className="text-2xl">{questions[curQuestionIndex].question}</p>
+        <div className="flex gap-10 flex-wrap justify-center">
           {[questions[curQuestionIndex].correct_answer, ...questions[curQuestionIndex].incorrect_answers].sort().map((a, idx) => (
               <span key={idx} onClick={() => {
                 if(!curAnswer) setCurAnswer(a)
@@ -75,8 +89,8 @@ export default function Quiz() {
               }>{a}</span>
             ))}
         </div>
+      {curAnswer && ( <button className="font-bold text-xl bg-[#3B82F6] px-[145px] py-[10px] sm:px-[165px] rounded-2xl" onClick={handleNext}>Next</button>)}
       </div>
-      {curAnswer && ( <button onClick={handleNext}>Next</button>)}
      
     </div>
   );

@@ -37,12 +37,12 @@ export default function Setup() {
 
   return (
     <div>
-      {loading ? <p>Loading categories</p> : ""}
-      {error ? <p>{error}</p> : ""}
+      {loading && <p className="text-xl mt-[100px]">Loading categories</p>}
+      {error && <p className="text-xl mt-[100px]">{error}</p>}
       
       {categories && !selectedCategory
       && 
-        <div className="flex w-full flex-col sm:flex-row flex-wrap gap-2 py-[10px]"> {
+        <div className="flex w-full flex-col justify-center sm:flex-row flex-wrap gap-2 py-[10px]"> {
           categories.map((cat) => (
             <a key={cat.id} onClick={() => handleCategory(cat.id)} className="bg-[#64748B] px-[24px] py-[10px] sm:text-2xl rounded-2xl">{cat.name}</a>
           ))}
@@ -51,7 +51,7 @@ export default function Setup() {
       {
         selectedCategory 
         &&
-        <div>
+        <div className="flex w-full flex-col justify-center sm:flex-row flex-wrap gap-2 py-[10px]">
           <a onClick={() => handleDifficulty("easy")} className="bg-[#64748B] px-[24px] py-[10px] sm:text-2xl rounded-2xl">Easy</a>
           <a onClick={() => handleDifficulty("medium")} className="bg-[#64748B] px-[24px] py-[10px] sm:text-2xl rounded-2xl">Medium</a>
           <a onClick={() => handleDifficulty("hard")} className="bg-[#64748B] px-[24px] py-[10px] sm:text-2xl rounded-2xl">Hard</a>
