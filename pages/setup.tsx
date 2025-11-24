@@ -1,12 +1,13 @@
 import { useEffect, useState } from "react"; 
 import type { Category } from "@/types/category";
+import { useRouter } from "next/router";
 
 export default function Setup() {
+  const router = useRouter();
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [ categories, setCategories ] = useState<Category[]>([]);
   const [ selectedCategory, setSelectedCategory ] = useState<number | undefined>();
-  const [ selectedDifficulty, setSelectedDifficulty ] = useState<string>("");
 
   useEffect(() => {
       const fetchData = async () => {
@@ -29,18 +30,9 @@ export default function Setup() {
     }
 
     const handleDifficulty = (level: string) => {
-      setSelectedDifficulty(level)
-      fetchQuestions();
-
-    }
-
-    const fetchQuestions = async () => {
-      try {
-        const response = await fetch("/api/categories");
-        const questions = await response.json();
-      } catch (err: any) {
-        console.log(err);
-      }
+      selectedCategory && router.push(
+        `/quiz?category=${selectedCategory}&level=${level}`
+      );
     }
 
   return (
